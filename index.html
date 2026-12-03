@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>骑手取餐指引 - 商家位置速查</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -43,7 +43,7 @@
                         <p class="text-xs text-slate-300 font-medium">精准停车 · 极速进店 · 避坑防超时</p>
                     </div>
                 </div>
-                <button onclick="openFormModal()" class="bg-yellow-400 hover:bg-yellow-300 active:scale-95 transition text-slate-900 font-bold text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm shrink-0">
+                <button type="button" onclick="openFormModal()" class="bg-yellow-400 hover:bg-yellow-300 active:scale-95 transition text-slate-900 font-bold text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                     </svg>
@@ -65,7 +65,7 @@
                     placeholder="搜商家名、商场、楼层或地址关键词..."
                     class="w-full bg-white text-slate-900 placeholder-slate-400 font-medium text-base pl-11 pr-10 py-3 rounded-xl border-2 border-transparent focus:border-yellow-400 focus:outline-none shadow-inner"
                 >
-                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
+                <button type="button" id="clearSearchBtn" onclick="clearSearch()" aria-label="清空搜索" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" />
                     </svg>
@@ -103,7 +103,7 @@
             </div>
             <h3 class="text-base font-bold text-slate-800 mb-1">没有找到匹配的商家指引</h3>
             <p class="text-sm text-slate-500 mb-4">可以尝试更换关键词，或直接手动录入新商家</p>
-            <button onclick="openFormModal()" class="bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold text-sm px-5 py-2.5 rounded-xl">
+            <button type="button" onclick="openFormModal()" class="bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold text-sm px-5 py-2.5 rounded-xl">
                 + 立即添加商家
             </button>
         </div>
@@ -118,7 +118,7 @@
                     <p class="text-xs text-slate-500 mt-0.5">支持导出 JSON 备份，或在其他设备导入继续编辑</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="exportData()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs rounded-xl transition flex items-center gap-1.5">
+                    <button type="button" onclick="exportData()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs rounded-xl transition flex items-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
                         导出 JSON
                     </button>
@@ -127,7 +127,7 @@
                         导入 JSON
                         <input type="file" id="importFileInput" accept=".json" onchange="importData(event)" class="hidden">
                     </label>
-                    <button onclick="openResetConfirm()" class="px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs rounded-xl transition">
+                    <button type="button" onclick="openResetConfirm()" class="px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs rounded-xl transition">
                         重置示例
                     </button>
                 </div>
@@ -136,224 +136,237 @@
     </footer>
 
     <!-- ==================== 4. 商家详情弹窗/抽屉 ==================== -->
-    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-slate-50 w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-fade-in">
-            <!-- 弹窗顶部 -->
-            <div class="bg-slate-900 text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
-                <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <h2 id="detailName" class="text-xl font-extrabold text-white truncate">商家名称</h2>
-                        <span id="detailBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full">标签</span>
-                    </div>
-                    <p id="detailLocation" class="text-sm text-yellow-400 font-semibold flex items-center gap-1">
-                        <span>商圈与楼层</span>
-                    </p>
-                </div>
-                <button onclick="closeDetailModal()" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-full text-slate-300 hover:text-white shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            <!-- 弹窗主体内容（可滚动） -->
-            <div id="detailBody" class="p-5 overflow-y-auto space-y-5 flex-1">
-                <!-- 板块 1：停车位置 -->
-                <section class="bg-white rounded-2xl p-4 border-2 border-slate-200 shadow-xs">
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="bg-blue-100 text-blue-800 p-1.5 rounded-lg">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
-                        </span>
-                        <h3 class="text-base font-extrabold text-slate-900">【停车位置】防锁车/防罚款</h3>
-                    </div>
-                    <p id="detailParking" class="text-sm text-slate-800 font-medium leading-relaxed bg-blue-50/70 p-3 rounded-xl border border-blue-100"></p>
-                </section>
-
-                <!-- 板块 2：进店路线（分步） -->
-                <section class="bg-white rounded-2xl p-4 border-2 border-slate-200 shadow-xs">
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="bg-yellow-100 text-yellow-800 p-1.5 rounded-lg">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" /></svg>
-                            </span>
-                            <h3 class="text-base font-extrabold text-slate-900">【进店路线】分步指引</h3>
+    <div id="detailModal" class="hidden fixed inset-0 z-50">
+        <!-- 遮罩层 -->
+        <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm" onclick="closeDetailModal()"></div>
+        <!-- 居中/底部抽屉容器 -->
+        <div class="relative z-10 flex items-end sm:items-center justify-center w-full h-full p-0 sm:p-4 pointer-events-none">
+            <div class="bg-slate-50 w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden pointer-events-auto">
+                <!-- 弹窗顶部 -->
+                <div class="bg-slate-900 text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <h2 id="detailName" class="text-xl font-extrabold text-white truncate">商家名称</h2>
+                            <span id="detailBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full">标签</span>
                         </div>
-                        <span id="detailElevatorTag" class="text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg"></span>
+                        <p id="detailLocation" class="text-sm text-yellow-400 font-semibold">
+                            商圈与楼层
+                        </p>
                     </div>
-                    <ol id="detailSteps" class="space-y-2.5">
-                        <!-- 由 JS 动态渲染步骤 -->
-                    </ol>
-                </section>
-
-                <!-- 板块 3：实景图指引位（预留占位） -->
-                <section class="bg-white rounded-2xl p-4 border-2 border-slate-200 shadow-xs">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-emerald-100 text-emerald-800 p-1.5 rounded-lg">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
-                        </span>
-                        <h3 class="text-base font-extrabold text-slate-900">【实景图指引位】</h3>
-                    </div>
-                    <div id="detailPhotos" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <!-- 由 JS 动态渲染实景图占位卡片 -->
-                    </div>
-                </section>
-
-                <!-- 板块 4：骑手避坑提醒 -->
-                <section class="bg-red-50 rounded-2xl p-4 border-2 border-red-200">
-                    <div class="flex items-center gap-2 mb-2 text-red-700">
-                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
-                        <h3 class="text-base font-extrabold">【骑手避坑提醒】</h3>
-                    </div>
-                    <p id="detailWarning" class="text-sm text-red-900 font-semibold leading-relaxed"></p>
-                </section>
-
-                <!-- 完整地址展示 -->
-                <div class="bg-slate-200/70 rounded-xl p-3 flex items-center justify-between gap-2">
-                    <div class="text-xs text-slate-600 truncate">
-                        <span class="font-bold text-slate-800">完整地址：</span>
-                        <span id="detailFullAddress"></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 弹窗底部操作栏 -->
-            <div class="bg-white border-t border-slate-200 px-5 py-3.5 flex items-center justify-between gap-2 shrink-0">
-                <div class="flex items-center gap-2">
-                    <button id="detailEditBtn" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm rounded-xl transition">
-                        编辑
-                    </button>
-                    <button id="detailDeleteBtn" class="px-4 py-2.5 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-sm rounded-xl transition">
-                        删除
+                    <button type="button" onclick="closeDetailModal()" aria-label="关闭详情" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-full text-slate-300 hover:text-white shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
                     </button>
                 </div>
-                <button id="detailCopyBtn" class="flex-1 sm:flex-none px-5 py-2.5 bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-slate-900 font-extrabold text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" /></svg>
-                    复制完整地址
-                </button>
+
+                <!-- 弹窗主体内容（可滚动） -->
+                <div id="detailBody" class="p-5 overflow-y-auto space-y-5 flex-1">
+                    <!-- 板块 1：停车位置 -->
+                    <section class="bg-white rounded-2xl p-4 border-2 border-slate-200 shadow-sm">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-blue-100 text-blue-800 p-1.5 rounded-lg">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+                            </span>
+                            <h3 class="text-base font-extrabold text-slate-900">【停车位置】防锁车/防罚款</h3>
+                        </div>
+                        <p id="detailParking" class="text-sm text-slate-800 font-medium leading-relaxed bg-blue-50/70 p-3 rounded-xl border border-blue-100"></p>
+                    </section>
+
+                    <!-- 板块 2：进店路线（分步） -->
+                    <section class="bg-white rounded-2xl p-4 border-2 border-slate-200 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-yellow-100 text-yellow-800 p-1.5 rounded-lg">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" /></svg>
+                                </span>
+                                <h3 class="text-base font-extrabold text-slate-900">【进店路线】分步指引</h3>
+                            </div>
+                            <span id="detailElevatorTag" class="text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg"></span>
+                        </div>
+                        <ol id="detailSteps" class="space-y-2.5">
+                            <!-- 由 JS 动态渲染步骤 -->
+                        </ol>
+                    </section>
+
+                    <!-- 板块 3：实景图指引位（预留占位） -->
+                    <section class="bg-white rounded-2xl p-4 border-2 border-slate-200 shadow-sm">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-emerald-100 text-emerald-800 p-1.5 rounded-lg">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+                            </span>
+                            <h3 class="text-base font-extrabold text-slate-900">【实景图指引位】</h3>
+                        </div>
+                        <div id="detailPhotos" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- 由 JS 动态渲染实景图占位卡片 -->
+                        </div>
+                    </section>
+
+                    <!-- 板块 4：骑手避坑提醒 -->
+                    <section class="bg-red-50 rounded-2xl p-4 border-2 border-red-200">
+                        <div class="flex items-center gap-2 mb-2 text-red-700">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+                            <h3 class="text-base font-extrabold">【骑手避坑提醒】</h3>
+                        </div>
+                        <p id="detailWarning" class="text-sm text-red-900 font-semibold leading-relaxed"></p>
+                    </section>
+
+                    <!-- 完整地址展示 -->
+                    <div class="bg-slate-200/70 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div class="text-xs text-slate-600 break-all">
+                            <span class="font-bold text-slate-800">完整地址：</span>
+                            <span id="detailFullAddress"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 弹窗底部操作栏 -->
+                <div class="bg-white border-t border-slate-200 px-5 py-3.5 flex items-center justify-between gap-2 shrink-0">
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="detailEditBtn" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm rounded-xl transition">
+                            编辑
+                        </button>
+                        <button type="button" id="detailDeleteBtn" class="px-4 py-2.5 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-sm rounded-xl transition">
+                            删除
+                        </button>
+                    </div>
+                    <button type="button" id="detailCopyBtn" class="flex-1 sm:flex-none px-5 py-2.5 bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-slate-900 font-extrabold text-sm rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" /></svg>
+                        复制完整地址
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- ==================== 5. 添加 / 编辑商家表单弹窗 ==================== -->
-    <div id="formModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
-            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
-                <h2 id="formModalTitle" class="text-lg font-extrabold">添加商家指引</h2>
-                <button onclick="closeFormModal()" class="p-1.5 bg-slate-800 hover:bg-slate-700 rounded-full text-slate-300">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-                </button>
+    <div id="formModal" class="hidden fixed inset-0 z-50">
+        <!-- 遮罩层 -->
+        <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm" onclick="closeFormModal()"></div>
+        <!-- 弹窗容器 -->
+        <div class="relative z-10 flex items-end sm:items-center justify-center w-full h-full p-0 sm:p-4 pointer-events-none">
+            <div class="bg-white w-full max-w-xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden pointer-events-auto">
+                <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                    <h2 id="formModalTitle" class="text-lg font-extrabold">添加商家指引</h2>
+                    <button type="button" onclick="closeFormModal()" aria-label="关闭表单" class="p-1.5 bg-slate-800 hover:bg-slate-700 rounded-full text-slate-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+
+                <form id="merchantForm" onsubmit="handleFormSubmit(event)" class="p-5 overflow-y-auto space-y-4 flex-1">
+                    <input type="hidden" id="formId">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="formName" class="block text-xs font-bold text-slate-700 mb-1">商家名称 *</label>
+                            <input type="text" id="formName" required placeholder="例如：霸王茶姬（万达店）" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium">
+                        </div>
+                        <div>
+                            <label for="formCategory" class="block text-xs font-bold text-slate-700 mb-1">所属分类 *</label>
+                            <select id="formCategory" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium bg-white">
+                                <option value="商场综合体">商场综合体</option>
+                                <option value="美食城/档口">美食城/档口</option>
+                                <option value="写字楼/园区">写字楼/园区</option>
+                                <option value="临街商铺">临街商铺</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="formDifficulty" class="block text-xs font-bold text-slate-700 mb-1">难度/状态角标 *</label>
+                            <select id="formDifficulty" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium bg-white">
+                                <option value="好找">好找</option>
+                                <option value="易迷路">易迷路（列入难找预警）</option>
+                                <option value="需走货梯">需走货梯（列入难找预警）</option>
+                                <option value="停车严管">停车严管（列入难找预警）</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="formArea" class="block text-xs font-bold text-slate-700 mb-1">所属商圈/大楼 *</label>
+                            <input type="text" id="formArea" required placeholder="例如：万达广场" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="formExactLoc" class="block text-xs font-bold text-slate-700 mb-1">精确楼层/位置 *</label>
+                            <input type="text" id="formExactLoc" required placeholder="例如：B1层 扶梯口旁" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium">
+                        </div>
+                        <div>
+                            <label for="formAddress" class="block text-xs font-bold text-slate-700 mb-1">完整导航地址 *</label>
+                            <input type="text" id="formAddress" required placeholder="用于一键复制导航" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label for="formParkingShort" class="block text-xs font-bold text-slate-700 mb-1">停车点速览 *</label>
+                            <input type="text" id="formParkingShort" required placeholder="如：2号门骑手专区" class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label for="formEntrance" class="block text-xs font-bold text-slate-700 mb-1">推荐入口 *</label>
+                            <input type="text" id="formEntrance" required placeholder="如：南2号门" class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label for="formElevator" class="block text-xs font-bold text-slate-700 mb-1">电梯信息 *</label>
+                            <input type="text" id="formElevator" required placeholder="如：直下扶梯/3号货梯" class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="formQuickTip" class="block text-xs font-bold text-slate-700 mb-1">一句话极速指引（卡片高亮显示）*</label>
+                        <input type="text" id="formQuickTip" required placeholder="例如：2号门进直接下扶梯，右手边第二家就是" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium">
+                    </div>
+
+                    <div>
+                        <label for="formParkingDetail" class="block text-xs font-bold text-slate-700 mb-1">详细停车说明</label>
+                        <textarea id="formParkingDetail" rows="2" placeholder="说明停哪里不被锁车、不贴条..." class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="formSteps" class="block text-xs font-bold text-slate-700 mb-1">分步进店路线（每行一步，自动编号）*</label>
+                        <textarea id="formSteps" rows="3" required placeholder="从南2号门进入&#10;乘手扶梯下至B1层&#10;右转直走20米即达" class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="formWarning" class="block text-xs font-bold text-slate-700 mb-1">骑手避坑提醒</label>
+                        <textarea id="formWarning" rows="2" placeholder="例如：高峰期出餐慢、保安不让穿工服坐客梯等..." class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-end gap-3">
+                        <button type="button" onclick="closeFormModal()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl">
+                            取消
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-extrabold text-sm rounded-xl shadow-sm">
+                            保存指引
+                        </button>
+                    </div>
+                </form>
             </div>
-
-            <form id="merchantForm" onsubmit="handleFormSubmit(event)" class="p-5 overflow-y-auto space-y-4 flex-1">
-                <input type="hidden" id="formId">
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">商家名称 *</label>
-                        <input type="text" id="formName" required placeholder="例如：霸王茶姬（万达店）" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">所属分类 *</label>
-                        <select id="formCategory" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium bg-white">
-                            <option value="商场综合体">商场综合体</option>
-                            <option value="美食城/档口">美食城/档口</option>
-                            <option value="写字楼/园区">写字楼/园区</option>
-                            <option value="临街商铺">临街商铺</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">难度/状态角标 *</label>
-                        <select id="formDifficulty" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium bg-white">
-                            <option value="好找">好找</option>
-                            <option value="易迷路">易迷路（列入难找预警）</option>
-                            <option value="需走货梯">需走货梯（列入难找预警）</option>
-                            <option value="停车严管">停车严管（列入难找预警）</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">所属商圈/大楼 *</label>
-                        <input type="text" id="formArea" required placeholder="例如：万达广场" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">精确楼层/位置 *</label>
-                        <input type="text" id="formExactLoc" required placeholder="例如：B1层 扶梯口旁" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">完整导航地址 *</label>
-                        <input type="text" id="formAddress" required placeholder="用于一键复制导航" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">停车点速览 *</label>
-                        <input type="text" id="formParkingShort" required placeholder="如：2号门骑手专区" class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">推荐入口 *</label>
-                        <input type="text" id="formEntrance" required placeholder="如：南2号门" class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">电梯信息 *</label>
-                        <input type="text" id="formElevator" required placeholder="如：直下扶梯/3号货梯" class="w-full px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">一句话极速指引（卡片高亮显示）*</label>
-                    <input type="text" id="formQuickTip" required placeholder="例如：2号门进直接下扶梯，右手边第二家就是" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm font-medium">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">详细停车说明</label>
-                    <textarea id="formParkingDetail" rows="2" placeholder="说明停哪里不被锁车、不贴条..." class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">分步进店路线（每行一步，自动编号）*</label>
-                    <textarea id="formSteps" rows="3" required placeholder="第1步：从南2号门进入&#10;第2步：乘手扶梯下至B1层&#10;第3步：右转直走20米即达" class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">骑手避坑提醒</label>
-                    <textarea id="formWarning" rows="2" placeholder="例如：高峰期出餐慢、保安不让穿工服坐客梯等..." class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-yellow-400 focus:outline-none text-sm"></textarea>
-                </div>
-
-                <div class="pt-2 flex items-center justify-end gap-3">
-                    <button type="button" onclick="closeFormModal()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl">
-                        取消
-                    </button>
-                    <button type="submit" class="px-6 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-extrabold text-sm rounded-xl shadow-sm">
-                        保存指引
-                    </button>
-                </div>
-            </form>
         </div>
     </div>
 
     <!-- ==================== 自定义确认弹窗（替代 confirm） ==================== -->
-    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl">
-            <h3 id="confirmTitle" class="text-lg font-extrabold text-slate-900 mb-2">确认操作</h3>
-            <p id="confirmMessage" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
-            <div class="flex items-center justify-end gap-2.5">
-                <button onclick="closeConfirmModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl">
-                    取消
-                </button>
-                <button id="confirmOkBtn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-xl">
-                    确认
-                </button>
+    <div id="confirmModal" class="hidden fixed inset-0 z-50">
+        <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm" onclick="closeConfirmModal()"></div>
+        <div class="relative z-10 flex items-center justify-center w-full h-full p-4 pointer-events-none">
+            <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl pointer-events-auto">
+                <h3 id="confirmTitle" class="text-lg font-extrabold text-slate-900 mb-2">确认操作</h3>
+                <p id="confirmMessage" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
+                <div class="flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl">
+                        取消
+                    </button>
+                    <button type="button" id="confirmOkBtn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-xl">
+                        确认
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== 顶部/底部轻量 Toast 提示（替代 alert） ==================== -->
+    <!-- ==================== 底部轻量 Toast 提示（替代 alert） ==================== -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-yellow-400 font-bold text-sm px-5 py-3 rounded-full shadow-xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
         提示信息
     </div>
@@ -514,6 +527,32 @@
         let currentCategory = "全部";
         let searchQuery = "";
         let confirmCallback = null;
+        let toastTimer = null;
+
+        // 规范化商家对象结构，防止缺字段导致渲染异常
+        function normalizeMerchant(item, fallbackIdx) {
+            return {
+                id: String(item.id || ("m_" + Date.now() + "_" + (fallbackIdx || 0))),
+                name: String(item.name || "未命名商家"),
+                category: String(item.category || "临街商铺"),
+                difficulty: String(item.difficulty || "好找"),
+                area: String(item.area || item.mall || "未填写商圈"),
+                exactLoc: String(item.exactLoc || "未填写楼层"),
+                address: String(item.address || ""),
+                parkingShort: String(item.parkingShort || "待补充"),
+                entrance: String(item.entrance || "待补充"),
+                elevator: String(item.elevator || "待补充"),
+                quickTip: String(item.quickTip || item.expressGuide || "暂无极速指引"),
+                parkingDetail: String(item.parkingDetail || ""),
+                steps: Array.isArray(item.steps) ? item.steps.map(String).filter(Boolean) : [],
+                warning: String(item.warning || ""),
+                photoPlaceholders: Array.isArray(item.photoPlaceholders) && item.photoPlaceholders.length > 0
+                    ? item.photoPlaceholders.map(String)
+                    : (Array.isArray(item.photos) && item.photos.length > 0
+                        ? item.photos.map(String)
+                        : ["入口实景图（待补充）", "店门头实景（待补充）"])
+            };
+        }
 
         // 初始化加载数据
         function initApp() {
@@ -522,17 +561,17 @@
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        merchants = parsed;
+                        merchants = parsed.map((item, idx) => normalizeMerchant(item, idx));
                     } else {
-                        merchants = [...DEFAULT_MERCHANTS];
+                        merchants = JSON.parse(JSON.stringify(DEFAULT_MERCHANTS));
                     }
                 } else {
-                    merchants = [...DEFAULT_MERCHANTS];
+                    merchants = JSON.parse(JSON.stringify(DEFAULT_MERCHANTS));
                     saveToStorage();
                 }
             } catch (e) {
                 console.error("读取本地数据失败，已加载默认数据：", e);
-                merchants = [...DEFAULT_MERCHANTS];
+                merchants = JSON.parse(JSON.stringify(DEFAULT_MERCHANTS));
             }
 
             renderCategories();
@@ -543,6 +582,7 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(merchants));
             } catch (e) {
+                console.error("保存本地数据失败：", e);
                 showToast("本地保存失败，请检查浏览器存储空间");
             }
         }
@@ -586,7 +626,7 @@
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200";
                 }
 
-                return `<button onclick="selectCategory('${cat}')" class="${btnClass}">${isWarning ? '⚠️ ' : ''}${cat}</button>`;
+                return `<button type="button" onclick="selectCategory('${escapeJs(cat)}')" class="${btnClass}">${isWarning ? '⚠️ ' : ''}${escapeHtml(cat)}</button>`;
             }).join("");
         }
 
@@ -626,8 +666,10 @@
             }
 
             emptyEl.classList.add("hidden");
-            listEl.innerHTML = filtered.map(m => `
-                <article onclick="openDetailModal('${m.id}')" class="bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-yellow-400 shadow-xs hover:shadow-md transition cursor-pointer active:scale-[0.99]">
+            listEl.innerHTML = filtered.map(m => {
+                const safeId = escapeJs(m.id);
+                return `
+                <article onclick="openDetailModal('${safeId}')" class="bg-white rounded-2xl p-4 border-2 border-slate-200 hover:border-yellow-400 shadow-sm hover:shadow-md transition cursor-pointer active:scale-[0.99]">
                     <!-- 顶部：商家名 + 难度角标 -->
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <h2 class="text-lg font-extrabold text-slate-900 leading-snug">${escapeHtml(m.name)}</h2>
@@ -637,7 +679,7 @@
                     </div>
 
                     <!-- 所属商圈与精确楼层 -->
-                    <div class="flex items-center gap-1.5 text-sm font-bold text-slate-700 mb-3">
+                    <div class="flex flex-wrap items-center gap-1.5 text-sm font-bold text-slate-700 mb-3">
                         <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
@@ -672,17 +714,18 @@
 
                     <!-- 底部快捷操作栏 -->
                     <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                        <button type="button" onclick="event.stopPropagation(); copyAddress('${escapeJs(m.address)}')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition flex items-center gap-1.5">
+                        <button type="button" onclick="event.stopPropagation(); copyMerchantAddress('${safeId}')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition flex items-center gap-1.5">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" /></svg>
                             复制地址
                         </button>
-                        <button type="button" onclick="event.stopPropagation(); openDetailModal('${m.id}')" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-yellow-400 font-bold text-xs rounded-xl transition flex items-center gap-1">
+                        <button type="button" onclick="event.stopPropagation(); openDetailModal('${safeId}')" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-yellow-400 font-bold text-xs rounded-xl transition flex items-center gap-1">
                             查看详细图文指引
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
                         </button>
                     </div>
                 </article>
-            `).join("");
+                `;
+            }).join("");
         }
 
         /**
@@ -732,7 +775,7 @@
             document.getElementById("detailParking").textContent = m.parkingDetail || m.parkingShort;
             document.getElementById("detailElevatorTag").textContent = `🛗 ${m.elevator}`;
             document.getElementById("detailWarning").textContent = m.warning || "暂无特殊避坑提醒，正常取餐即可。";
-            document.getElementById("detailFullAddress").textContent = m.address;
+            document.getElementById("detailFullAddress").textContent = m.address || `${m.area} ${m.exactLoc}`;
 
             // 渲染分步进店路线
             const stepsEl = document.getElementById("detailSteps");
@@ -746,7 +789,7 @@
 
             // 渲染实景图占位卡片
             const photosEl = document.getElementById("detailPhotos");
-            const placeholders = m.photoPlaceholders && m.photoPlaceholders.length > 0
+            const placeholders = Array.isArray(m.photoPlaceholders) && m.photoPlaceholders.length > 0
                 ? m.photoPlaceholders
                 : ["入口实景图（待补充）", "店门头实景（待补充）"];
 
@@ -754,4 +797,319 @@
                 <div class="bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[110px]">
                     <svg class="w-7 h-7 text-slate-400 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+                    </svg>
+                    <span class="text-xs font-semibold text-slate-500 leading-snug">${escapeHtml(label)}</span>
+                </div>
+            `).join("");
+
+            // 绑定底部操作按钮
+            document.getElementById("detailEditBtn").onclick = () => {
+                closeDetailModal();
+                openFormModal(m.id);
+            };
+            document.getElementById("detailDeleteBtn").onclick = () => {
+                openConfirmModal(
+                    "删除商家指引",
+                    `确定要删除「${m.name}」的位置指引吗？删除后无法恢复。`,
+                    () => deleteMerchant(m.id)
+                );
+            };
+            document.getElementById("detailCopyBtn").onclick = () => {
+                copyMerchantAddress(m.id);
+            };
+
+            document.getElementById("detailModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeDetailModal() {
+            document.getElementById("detailModal").classList.add("hidden");
+            restoreBodyScroll();
+        }
+
+        /**
+         * ============================================================
+         * 6. 添加 / 编辑 / 删除商家逻辑
+         * ============================================================
+         */
+        function openFormModal(editId) {
+            const form = document.getElementById("merchantForm");
+            form.reset();
+            document.getElementById("formId").value = "";
+
+            if (editId) {
+                const m = merchants.find(item => item.id === editId);
+                if (!m) return;
+                document.getElementById("formModalTitle").textContent = "编辑商家指引";
+                document.getElementById("formId").value = m.id;
+                document.getElementById("formName").value = m.name;
+                document.getElementById("formCategory").value = m.category;
+                document.getElementById("formDifficulty").value = m.difficulty;
+                document.getElementById("formArea").value = m.area;
+                document.getElementById("formExactLoc").value = m.exactLoc;
+                document.getElementById("formAddress").value = m.address;
+                document.getElementById("formParkingShort").value = m.parkingShort;
+                document.getElementById("formEntrance").value = m.entrance;
+                document.getElementById("formElevator").value = m.elevator;
+                document.getElementById("formQuickTip").value = m.quickTip;
+                document.getElementById("formParkingDetail").value = m.parkingDetail;
+                document.getElementById("formSteps").value = (m.steps || []).join("\n");
+                document.getElementById("formWarning").value = m.warning;
+            } else {
+                document.getElementById("formModalTitle").textContent = "添加商家指引";
+            }
+
+            document.getElementById("formModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeFormModal() {
+            document.getElementById("formModal").classList.add("hidden");
+            restoreBodyScroll();
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const id = document.getElementById("formId").value.trim();
+            const stepsRaw = document.getElementById("formSteps").value;
+            const steps = stepsRaw
+                .split(/\r?\n/)
+                .map(line => line.trim())
+                .filter(Boolean);
+
+            const payload = {
+                id: id || ("m_" + Date.now()),
+                name: document.getElementById("formName").value.trim(),
+                category: document.getElementById("formCategory").value,
+                difficulty: document.getElementById("formDifficulty").value,
+                area: document.getElementById("formArea").value.trim(),
+                exactLoc: document.getElementById("formExactLoc").value.trim(),
+                address: document.getElementById("formAddress").value.trim(),
+                parkingShort: document.getElementById("formParkingShort").value.trim(),
+                entrance: document.getElementById("formEntrance").value.trim(),
+                elevator: document.getElementById("formElevator").value.trim(),
+                quickTip: document.getElementById("formQuickTip").value.trim(),
+                parkingDetail: document.getElementById("formParkingDetail").value.trim(),
+                steps: steps.length > 0 ? steps : [document.getElementById("formQuickTip").value.trim()],
+                warning: document.getElementById("formWarning").value.trim()
+            };
+
+            if (id) {
+                const idx = merchants.findIndex(item => item.id === id);
+                if (idx !== -1) {
+                    payload.photoPlaceholders = merchants[idx].photoPlaceholders || [
+                        "入口实景图（待补充）",
+                        "店门头实景（待补充）"
+                    ];
+                    merchants[idx] = payload;
+                    showToast("商家指引已更新");
+                }
+            } else {
+                payload.photoPlaceholders = [
+                    "停车区/入口实景（待补充）",
+                    "进店关键路口（待补充）",
+                    "店门头与取餐口（待补充）"
+                ];
+                merchants.unshift(payload);
+                showToast("已成功添加新商家指引");
+            }
+
+            saveToStorage();
+            renderMerchantList();
+            closeFormModal();
+        }
+
+        function deleteMerchant(id) {
+            merchants = merchants.filter(item => item.id !== id);
+            saveToStorage();
+            closeDetailModal();
+            renderMerchantList();
+            showToast("已删除该商家指引");
+        }
+
+        /**
+         * ============================================================
+         * 7. 导入 / 导出 JSON & 重置示例数据
+         * ============================================================
+         */
+        function exportData() {
+            try {
+                const jsonStr = JSON.stringify(merchants, null, 2);
+                const blob = new Blob([jsonStr], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `骑手取餐指引_${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("JSON 数据已导出");
+            } catch (err) {
+                console.error("导出失败：", err);
+                showToast("导出失败，请稍后重试");
+            }
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!Array.isArray(parsed)) {
+                        throw new Error("文件内容必须为 JSON 数组");
+                    }
+                    merchants = parsed.map((item, idx) => normalizeMerchant(item, idx));
+                    saveToStorage();
+                    renderMerchantList();
+                    showToast(`成功导入 ${merchants.length} 家商家数据`);
+                } catch (err) {
+                    console.error("导入失败：", err);
+                    showToast("导入失败：请检查 JSON 文件格式是否正确");
+                }
+                event.target.value = "";
+            };
+            reader.readAsText(file);
+        }
+
+        function openResetConfirm() {
+            openConfirmModal(
+                "重置为示例数据",
+                "确定要恢复初始的 5 家示例商家指引吗？当前未导出的本地修改将被覆盖。",
+                () => {
+                    merchants = JSON.parse(JSON.stringify(DEFAULT_MERCHANTS));
+                    saveToStorage();
+                    currentCategory = "全部";
+                    searchQuery = "";
+                    document.getElementById("searchInput").value = "";
+                    document.getElementById("clearSearchBtn").classList.add("hidden");
+                    renderCategories();
+                    renderMerchantList();
+                    showToast("已重置为默认示例数据");
+                }
+            );
+        }
+
+        /**
+         * ============================================================
+         * 8. 通用工具函数（剪贴板、确认弹窗、Toast、转义）
+         * ============================================================
+         */
+        // 按 ID 查找并复制地址，避免特殊字符破坏内联事件
+        function copyMerchantAddress(id) {
+            const m = merchants.find(item => item.id === id);
+            if (!m) return;
+            copyAddress(m.address || `${m.area} ${m.exactLoc}`);
+        }
+
+        function copyAddress(text) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.setAttribute("readonly", "");
+            textarea.style.position = "fixed";
+            textarea.style.left = "-9999px";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                const ok = document.execCommand("copy");
+                if (ok) {
+                    showToast("已复制地址，可直接粘贴导航");
+                } else {
+                    showToast("复制失败，请手动长按地址复制");
+                }
+            } catch (err) {
+                console.error("复制失败：", err);
+                showToast("复制失败，请手动复制");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById("confirmTitle").textContent = title;
+            document.getElementById("confirmMessage").textContent = message;
+            confirmCallback = onConfirm;
+            document.getElementById("confirmOkBtn").onclick = () => {
+                const cb = confirmCallback;
+                closeConfirmModal();
+                if (typeof cb === "function") cb();
+            };
+            document.getElementById("confirmModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirmModal").classList.add("hidden");
+            confirmCallback = null;
+            restoreBodyScroll();
+        }
+
+        // 仅当所有弹窗都关闭时恢复页面滚动
+        function restoreBodyScroll() {
+            const detailOpen = !document.getElementById("detailModal").classList.contains("hidden");
+            const formOpen = !document.getElementById("formModal").classList.contains("hidden");
+            const confirmOpen = !document.getElementById("confirmModal").classList.contains("hidden");
+            if (!detailOpen && !formOpen && !confirmOpen) {
+                document.body.style.overflow = "";
+            }
+        }
+
+        function showToast(msg) {
+            const toastEl = document.getElementById("toast");
+            toastEl.textContent = msg;
+            toastEl.classList.remove("opacity-0", "translate-y-4");
+            toastEl.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove("opacity-100", "translate-y-0");
+                toastEl.classList.add("opacity-0", "translate-y-4");
+            }, 2200);
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function escapeJs(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/\\/g, "\\\\")
+                .replace(/'/g, "\\'")
+                .replace(/"/g, "&quot;")
+                .replace(/\r?\n/g, " ");
+        }
+
+        // 支持按 ESC 键快速关闭弹窗
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                if (!document.getElementById("confirmModal").classList.contains("hidden")) {
+                    closeConfirmModal();
+                } else if (!document.getElementById("formModal").classList.contains("hidden")) {
+                    closeFormModal();
+                } else if (!document.getElementById("detailModal").classList.contains("hidden")) {
+                    closeDetailModal();
+                }
+            }
+        });
+
+        // 页面启动初始化
+        try {
+            initApp();
+        } catch (err) {
+            console.error("应用初始化失败：", err);
+            showToast("页面初始化异常，请刷新重试");
+        }
+    </script>
+</body>
+</html>
